@@ -20,7 +20,9 @@ Décisions durables qui s'appliquent à toutes les phases :
 
 ---
 
-## Phase 1 : Tracer bullet — dépôt du zip et première note moyenne
+## Phase 1 ✅ : Tracer bullet — dépôt du zip et première note moyenne
+
+**Statut** : ✅ Complète (livrée le 2026-06-04)
 
 **User stories** : US-1 (partiel), US-2 (partiel), US-10
 
@@ -30,12 +32,12 @@ Le boulanger arrive sur un écran unique à défiler, sans compte ni configurati
 
 ### Critères d'acceptation
 
-- [ ] On peut déposer un zip par glisser-déposer ET par sélection de fichier.
-- [ ] Un indicateur de chargement est visible pendant le traitement (US-10).
-- [ ] À partir d'un zip Takeout valide, la note moyenne globale s'affiche sans aucune étape de configuration ni création de compte.
-- [ ] Les avis sont normalisés selon le modèle pivot `{ date, note, texte }`.
-- [ ] Le traitement d'un export courant (jusqu'à quelques centaines d'avis) aboutit en moins de 10 secondes.
-- [ ] L'écran est unique et défilable.
+- [x] On peut déposer un zip par glisser-déposer ET par sélection de fichier.
+- [x] Un indicateur de chargement est visible pendant le traitement (US-10).
+- [x] À partir d'un zip Takeout valide, la note moyenne globale s'affiche sans aucune étape de configuration ni création de compte.
+- [x] Les avis sont normalisés selon le modèle pivot `{ date, note, texte }`.
+- [x] Le traitement d'un export courant (jusqu'à quelques centaines d'avis) aboutit en moins de 10 secondes.
+- [x] L'écran est unique et défilable.
 
 ## Bloquée par
 

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Inter est chargée via next/font (variable --font-inter sur <html>).
+   `inline` résout la variable au point d'usage, sans figer une valeur statique. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Couleurs — DESIGN.md */
+  --color-canvas-white: #ffffff;
+  --color-surface-frost: #f7f5f4;
+  --color-canvas-pale: #eeebea;
+  --color-graphite-black: #181717;
+  --color-storm-gray: #2e2d2d;
+  --color-stone-gray: #575555;
+  --color-smoke-gray: #706e6d;
+  --color-cloud-mist: #d5d3d2;
+  --color-border-light: #232222;
+  --color-action-terracotta: #c2410c;
+  --color-brand-wheat: #8a5a2b;
+
+  /* MDIO non disponible : repli monospace (réservé aux labels techniques) */
+  --font-mdio: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Échelle typographique — DESIGN.md */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: -0.36px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--letter-spacing: -0.42px;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.48px;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.5;
+  --text-subheading--letter-spacing: -0.6px;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.96px;
+  --text-heading-lg: 48px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -1.44px;
+  --text-display: 64px;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -1.92px;
+
+  /* Rayons — DESIGN.md (lg 8px et 2xl 16px alignés sur les défauts Tailwind) */
+  --radius-3xl: 32px;
+
+  /* Ombres douces — DESIGN.md */
+  --shadow-sm: rgba(24, 23, 23, 0.02) 0px 4px 8px 0px;
+  --shadow-md: rgba(24, 23, 23, 0.16) 0px 4px 16px 0px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas-pale);
+    color: var(--color-graphite-black);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.48px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
