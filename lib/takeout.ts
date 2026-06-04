@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import type { Avis } from "./types";
-import { parseReviewsJson } from "./reviews";
+import { ExportInvalideError, parseReviewsJson } from "./reviews";
 
 /**
  * Couche I/O : décompresse un zip Google Takeout et en extrait les avis.
@@ -11,14 +11,19 @@ import { parseReviewsJson } from "./reviews";
  */
 export async function extractReviewsFromZip(file: File): Promise<Avis[]> {
   const buffer = await file.arrayBuffer();
-  const zip = await JSZip.loadAsync(buffer);
+  let zip: JSZip;
+  try {
+    zip = await JSZip.loadAsync(buffer);
+  } catch {
+    throw new ExportInvalideError("Archive illisible (pas un zip ?)");
+  }
 
   const entry = Object.values(zip.files).find(
     (f) => !f.dir && f.name.endsWith("reviews.json"),
   );
 
   if (!entry) {
-    throw new Error("Aucun fichier reviews.json trouvé dans l'archive.");
+    throw new ExportInvalideError("Aucun reviews.json dans l'archive");
   }
 
   const json = await entry.async("string");

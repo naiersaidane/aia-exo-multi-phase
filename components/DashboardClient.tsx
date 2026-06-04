@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { computeAverageRating } from "@/lib/reviews";
+import { computeAverageRating, ExportInvalideError } from "@/lib/reviews";
 import { extractReviewsFromZip } from "@/lib/takeout";
 import AverageRatingCard from "./AverageRatingCard";
 import Dropzone from "./Dropzone";
@@ -22,9 +22,14 @@ export default function DashboardClient() {
       const avis = await extractReviewsFromZip(file);
       const average = computeAverageRating(avis);
       setState({ status: "done", average, count: avis.length });
-    } catch {
-      // Phase 1 : un seul fallback générique. Les Phases 2 & 3 distingueront
-      // « fichier invalide » de « aucun avis ».
+    } catch (e) {
+      // Phase 2 (US-9) : « fichier invalide » est désormais intentionnel et typé.
+      // Tout autre échec (inattendu) est journalisé mais aboutit au même état,
+      // faute de geste correctif distinct pour le boulanger. Le cas « aucun avis »
+      // (zip valide mais vide) ne lève pas → reste un succès `done` (Phase 3).
+      if (!(e instanceof ExportInvalideError)) {
+        console.error("Échec inattendu de l'analyse :", e);
+      }
       setState({ status: "error" });
     }
   }

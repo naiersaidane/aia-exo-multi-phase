@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import {
   computeAverageRating,
+  ExportInvalideError,
   mapStarRating,
   normalizeReview,
   parseReviewsJson,
@@ -64,6 +65,38 @@ describe("computeAverageRating", () => {
       { date: new Date(), note: 4, texte: "" },
     ];
     expect(computeAverageRating(avis)).toBe(3);
+  });
+});
+
+describe("parseReviewsJson", () => {
+  it("lève ExportInvalideError sur un JSON malformé", () => {
+    expect(() => parseReviewsJson('{"reviews":[')).toThrow(ExportInvalideError);
+  });
+
+  it("lève ExportInvalideError quand la clé reviews est absente", () => {
+    expect(() => parseReviewsJson('{"autre":1}')).toThrow(ExportInvalideError);
+  });
+
+  it("lève ExportInvalideError quand reviews n'est pas un tableau", () => {
+    expect(() => parseReviewsJson('{"reviews":42}')).toThrow(ExportInvalideError);
+  });
+
+  it("lève ExportInvalideError sur null", () => {
+    expect(() => parseReviewsJson("null")).toThrow(ExportInvalideError);
+  });
+
+  it("lève ExportInvalideError sur une note inconnue (requalification)", () => {
+    expect(() =>
+      parseReviewsJson(
+        '{"reviews":[{"starRating":"SIX","createTime":"2025-01-01T00:00:00.000Z"}]}',
+      ),
+    ).toThrow(ExportInvalideError);
+  });
+
+  it("ne lève PAS sur un tableau vide (distinction Phase 2/3)", () => {
+    const avis = parseReviewsJson('{"reviews":[]}');
+    expect(avis).toEqual([]);
+    expect(computeAverageRating(avis)).toBeNull();
   });
 });
 

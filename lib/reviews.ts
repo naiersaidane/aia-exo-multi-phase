@@ -5,6 +5,15 @@ import type { Avis, RawReview, ReviewsFile, StarRatingWord } from "./types";
  * Testables en environnement node, réutilisées par toutes les phases.
  */
 
+/** Le fichier déposé n'est pas un export Google Takeout exploitable.
+ *  `message` = diagnostic technique (console) ; l'UI affiche son propre texte. */
+export class ExportInvalideError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ExportInvalideError";
+  }
+}
+
 const STAR_RATING_MAP: Record<StarRatingWord, 1 | 2 | 3 | 4 | 5> = {
   ONE: 1,
   TWO: 2,
@@ -36,17 +45,34 @@ export function normalizeReview(raw: RawReview): Avis {
  * Accepte une chaîne JSON ou un objet déjà parsé. Lève si la forme est invalide.
  */
 export function parseReviewsJson(input: string | unknown): Avis[] {
-  const data: unknown = typeof input === "string" ? JSON.parse(input) : input;
+  let data: unknown;
+  if (typeof input === "string") {
+    try {
+      data = JSON.parse(input);
+    } catch {
+      throw new ExportInvalideError("JSON malformé");
+    }
+  } else {
+    data = input;
+  }
 
   if (
     typeof data !== "object" ||
     data === null ||
     !Array.isArray((data as ReviewsFile).reviews)
   ) {
-    throw new Error("Le fichier ne contient pas de liste d'avis exploitable.");
+    throw new ExportInvalideError(
+      "Structure inattendue : clé reviews absente ou non-tableau",
+    );
   }
 
-  return (data as ReviewsFile).reviews.map(normalizeReview);
+  try {
+    return (data as ReviewsFile).reviews.map(normalizeReview);
+  } catch {
+    throw new ExportInvalideError(
+      "Avis non normalisable (note inconnue ou date invalide)",
+    );
+  }
 }
 
 /** Note moyenne sur 5 ; renvoie `null` pour une liste vide (jamais NaN). */

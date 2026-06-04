@@ -45,7 +45,9 @@ Aucune — démarrable immédiatement.
 
 ---
 
-## Phase 2 : État « fichier invalide »
+## Phase 2 ✅ : État « fichier invalide »
+
+**Statut** : ✅ Complète (livrée le 2026-06-04)
 
 **User stories** : US-9
 
@@ -55,9 +57,9 @@ Quand le fichier déposé n'est pas un export d'avis Google exploitable (mauvais
 
 ### Critères d'acceptation
 
-- [ ] Un fichier qui n'est pas un export Takeout exploitable déclenche un message explicite indiquant quoi déposer.
-- [ ] Aucun indicateur n'est affiché dans ce cas.
-- [ ] Le message distingue ce cas du cas « aucun avis ».
+- [x] Un fichier qui n'est pas un export Takeout exploitable déclenche un message explicite indiquant quoi déposer.
+- [x] Aucun indicateur n'est affiché dans ce cas.
+- [x] Le message distingue ce cas du cas « aucun avis ».
 
 ## Bloquée par
 
