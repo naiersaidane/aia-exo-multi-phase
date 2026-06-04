@@ -18,3 +18,7 @@ En mode QA, signaler tout code qui ne respecte pas DESIGN.md.
 ## Jargon métier
 - **Export Google Takeout** : le zip de la fiche Google Business déposé par le boulanger ; unique source de données.
 - **Points forts / points faibles** : sujets récurrents extraits par le LLM, classés en deux groupes, avec le nombre d'avis qui les mentionnent.
+
+## Conventions
+- Pour toute API ou librairie externe, consulte le CLI Context7 avant d'écrire. Pas d'invention de signature de mémoire.
+- Tout écran nouveau ou modifié doit être validé par un test via le CLI Playwright avant que tu déclares "terminé".
